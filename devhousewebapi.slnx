@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DevHouseApi/DevHouseApi.csproj" />
+    <Project Path="src/DevHouseApplication/DevHouseApplication.csproj" />
+    <Project Path="src/DevHouseDomain/DevHouseDomain.csproj" />
+    <Project Path="src/DevHouseInfrastructure/DevHouseInfrastructure.csproj" />
+  </Folder>
+</Solution>
