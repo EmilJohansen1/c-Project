@@ -11,6 +11,7 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using Microsoft.OpenApi;
 using System.Reflection;
+using System.ComponentModel;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,12 +19,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory())
     .ConfigureContainer<ContainerBuilder>(containerBuilder =>
     {
-        container.RegisterType<DeveloperRepository>()
-            .As<IDevelopersRepository>()
-            .SingleInstance();
-        container.RegisterType<DevelopersService>()
-            .As<IDevelopersService>()
-            .SingleInstance();
+        containerBuilder.RegisterType<DeveloperRepository>().As<IDevelopersRepository>();
+        containerBuilder.RegisterType<DevelopersService>().As<IDeveloperService>();
     });
 
 builder.Services.AddDbContext<DevHouseDbContext>(options =>
