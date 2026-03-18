@@ -31,6 +31,9 @@ builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory())
 
         containerBuilder.RegisterType<ProjectTypesRepository>().As<IProjectTypeRepository>();
         containerBuilder.RegisterType<ProjectTypesService>().As<IProjectTypesServices>();
+
+        containerBuilder.RegisterType<ProjectRepository>().As<IProjectRepository>();
+        containerBuilder.RegisterType<ProjectsService>().As<IProjectService>();
     });
 
 builder.Services.AddDbContext<DevHouseDbContext>(options =>
