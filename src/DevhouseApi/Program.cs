@@ -22,8 +22,11 @@ builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory())
     {
         containerBuilder.RegisterType<DeveloperRepository>().As<IDevelopersRepository>();
         containerBuilder.RegisterType<DevelopersService>().As<IDeveloperService>();
-        containerBuilder.RegisterType<TeamsRepository>().As<ITeamsRepository>();
+        
         containerBuilder.RegisterType<RolesRepository>().As<IRolesRepository>();
+        containerBuilder.RegisterType<RolesService>().As<IRolesServices>();
+        
+        containerBuilder.RegisterType<TeamsRepository>().As<ITeamsRepository>();
     });
 
 builder.Services.AddDbContext<DevHouseDbContext>(options =>

@@ -73,7 +73,7 @@ public class DeveloperController : ControllerBase
         {
             return BadRequest(new ApiResponseDto { Message = "Failed to create developer." });
         }
-        return Ok(new ApiResponseDto { Message = "Developer created successfully." });
+        return Ok(new ApiResponseDto { Message = $"Developer created successfully : {developerDto.FirstName} {developerDto.LastName}" });
     }
     /// <summary>
     /// Update an existing developer
@@ -100,7 +100,7 @@ public class DeveloperController : ControllerBase
         {
             return BadRequest(new ApiResponseDto { Message = "Failed to update developer." });
         }
-        return Ok(new ApiResponseDto { Message = "Developer updated successfully." });
+        return Ok(new ApiResponseDto { Message = $"Developer updated successfully : {developerDto.FirstName} {developerDto.LastName}" });
     }
     /// <summary>
     /// Delete a developer by id
@@ -118,6 +118,6 @@ public class DeveloperController : ControllerBase
         {
             return BadRequest(new ApiResponseDto { Message = "Failed to delete developer." });
         }
-        return Ok(new ApiResponseDto { Message = "Developer deleted successfully." });
+        return Ok(new ApiResponseDto { Message = $"Developer deleted successfully : {id}" });
     }
 }
