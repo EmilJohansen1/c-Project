@@ -6,11 +6,11 @@ using System.Xml.Schema;
 
 namespace DevHouseApplication.Services;
 
-public class RolesService : IRolesServices
+public class RolesService : IRoleServices
 {
-    private readonly IRolesRepository _rolesRepository;
+    private readonly IRoleRepository _rolesRepository;
 
-    public RolesService(IRolesRepository rolesRepository)
+    public RolesService(IRoleRepository rolesRepository)
     {
         _rolesRepository = rolesRepository;
     }

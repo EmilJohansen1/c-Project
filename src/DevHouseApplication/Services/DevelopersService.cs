@@ -6,13 +6,13 @@ using System.Xml.Schema;
 
 namespace DevHouseApplication.Services;
 
-public class DevelopersService : IDeveloperService
+public class DeveloperService : IDeveloperService
 {
-    private readonly IDevelopersRepository _developersRepository;
-    private readonly ITeamsRepository _teamsRepository;
-    private readonly IRolesRepository _rolesRepository;
+    private readonly IDeveloperRepository _developersRepository;
+    private readonly ITeamRepository _teamsRepository;
+    private readonly IRoleRepository _rolesRepository;
 
-    public DevelopersService(IDevelopersRepository developersRepository, ITeamsRepository teamsRepository, IRolesRepository rolesRepository)
+    public DeveloperService(IDeveloperRepository developersRepository, ITeamRepository teamsRepository, IRoleRepository rolesRepository)
     {
         _developersRepository = developersRepository;
         _teamsRepository = teamsRepository;

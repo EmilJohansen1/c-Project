@@ -2,7 +2,7 @@ using DevHouseDomain.Entities;
 
 namespace DevHouseDomain.Interfaces.InterfaceRepositories;
 
-public interface ITeamsRepository
+public interface ITeamRepository
 {
     Task<IEnumerable<Team>> GetAllTeamsAsync();
     Task<Team?> GetTeamByIdAsync(Guid id);

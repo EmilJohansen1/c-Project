@@ -5,7 +5,7 @@ using DevHouseDomain.Interfaces.InterfaceRepositories;
 
 namespace DevHouseInfrastructure.Repositories;
 
-public class TeamsRepository : ITeamsRepository
+public class TeamsRepository : ITeamRepository
 {
     private readonly DevHouseDbContext _devHouseDbContext;
     

@@ -6,11 +6,11 @@ using System.Xml.Schema;
 
 namespace DevHouseApplication.Services;
 
-public class TeamsService : ITeamsServices
+public class TeamsService : ITeamServices
 {
-    private readonly ITeamsRepository _teamsRepository;
+    private readonly ITeamRepository _teamsRepository;
 
-    public TeamsService(ITeamsRepository teamsRepository)
+    public TeamsService(ITeamRepository teamsRepository)
     {
         _teamsRepository = teamsRepository;
     }

@@ -2,7 +2,7 @@ using DevHouseDomain.Entities;
 
 namespace DevHouseDomain.Interfaces.InterfaceRepositories;
 
-public interface IProjectsRepository
+public interface IProjectRepository
 {
     
 }

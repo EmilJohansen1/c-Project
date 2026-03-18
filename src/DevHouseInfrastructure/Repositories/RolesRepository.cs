@@ -5,7 +5,7 @@ using DevHouseDomain.Interfaces.InterfaceRepositories;
 
 namespace DevHouseInfrastructure.Repositories;
 
-public class RolesRepository : IRolesRepository
+public class RolesRepository : IRoleRepository
 {
     private readonly DevHouseDbContext _devHouseDbContext;
     

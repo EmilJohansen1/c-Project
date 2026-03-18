@@ -3,7 +3,7 @@ using DevHouseDomain.Dtos;
 
 namespace DevHouseDomain.Interfaces.InterfaceServices;
 
-public interface IProjectsService
+public interface IProjectService
 {
     
 }

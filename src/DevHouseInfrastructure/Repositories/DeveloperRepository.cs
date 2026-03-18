@@ -5,7 +5,7 @@ using DevHouseDomain.Interfaces.InterfaceRepositories;
 
 namespace DevHouseInfrastructure.Repositories;
 
-public class DeveloperRepository : IDevelopersRepository
+public class DeveloperRepository : IDeveloperRepository
 {
     private readonly DevHouseDbContext _devHouseDbContext;
     

@@ -2,7 +2,7 @@ using DevHouseDomain.Entities;
 
 namespace DevHouseDomain.Interfaces.InterfaceRepositories;
 
-public interface IRolesRepository
+public interface IRoleRepository
 {
     Task<IEnumerable<Role>> GetAllRolesAsync();
     Task<Role?> GetRoleByIdAsync(Guid id);

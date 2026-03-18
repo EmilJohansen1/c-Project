@@ -3,7 +3,7 @@ using DevHouseDomain.Dtos;
 
 namespace DevHouseDomain.Interfaces.InterfaceServices;
 
-public interface IRolesServices
+public interface IRoleServices
 {
     Task<IEnumerable<RoleDto>> GetAllRolesAsync();
     Task<RoleDto?> GetRoleByIdAsync(Guid id);

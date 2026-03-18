@@ -2,7 +2,7 @@ using DevHouseDomain.Entities;
 
 namespace DevHouseDomain.Interfaces.InterfaceRepositories;
 
-public interface IDevelopersRepository
+public interface IDeveloperRepository
 {
     Task<IEnumerable<Developer>> GetAllDevelopersAsync();
     Task<Developer?> GetDeveloperByIdAsync(Guid id);

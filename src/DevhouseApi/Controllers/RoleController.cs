@@ -14,11 +14,11 @@ namespace DevHouseApi.Controllers;
 
 public class RoleController : ControllerBase
 {
-    private readonly IRolesServices _rolesServices;
+    private readonly IRoleServices _roleServices;
 
-    public RoleController(IRolesServices rolesServices)
+    public RoleController(IRoleServices roleServices)
     {
-        _rolesServices = rolesServices;
+        _roleServices = roleServices;
     }
 
 /// <summary>
@@ -32,7 +32,7 @@ public class RoleController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<IEnumerable<RoleDto>>> Get()
     {
-        var roles = await _rolesServices.GetAllRolesAsync();
+        var roles = await _roleServices.GetAllRolesAsync();
         return Ok(roles);
     }
 
@@ -48,7 +48,7 @@ public class RoleController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<RoleDto>> GetRoleByIdAsync([FromQuery] Guid id)
     {
-        var role = await _rolesServices.GetRoleByIdAsync(id);
+        var role = await _roleServices.GetRoleByIdAsync(id);
         if (role == null)
 
         {
@@ -73,7 +73,7 @@ public class RoleController : ControllerBase
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult> AddRoleAsync([FromBody] AddRoleDto roleDto)
     {
-        var success = await _rolesServices.AddRoleAsync(roleDto);
+        var success = await _roleServices.AddRoleAsync(roleDto);
         if (!success)
         {
             return BadRequest(new ApiResponseDto { Message = "Failed to create role." });
@@ -99,7 +99,7 @@ public class RoleController : ControllerBase
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult> UpdateRoleAsync([FromBody] RoleDto roleDto)
     {
-        var success = await _rolesServices.UpdateRoleAsync(roleDto);
+        var success = await _roleServices.UpdateRoleAsync(roleDto);
         if (!success)
         {
             return BadRequest(new ApiResponseDto { Message = "Failed to update role." });
@@ -124,7 +124,7 @@ public class RoleController : ControllerBase
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult> DeleteRoleAsync([FromQuery] Guid id)
     {
-        var success = await _rolesServices.DeleteRoleAsync(id);
+        var success = await _roleServices.DeleteRoleAsync(id);
         if (!success)
         {
             return BadRequest(new ApiResponseDto { Message = "Failed to delete role." });

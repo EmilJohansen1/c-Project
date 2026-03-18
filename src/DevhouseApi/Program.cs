@@ -20,14 +20,17 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory())
     .ConfigureContainer<ContainerBuilder>(containerBuilder =>
     {
-        containerBuilder.RegisterType<DeveloperRepository>().As<IDevelopersRepository>();
-        containerBuilder.RegisterType<DevelopersService>().As<IDeveloperService>();
+        containerBuilder.RegisterType<DeveloperRepository>().As<IDeveloperRepository>();
+        containerBuilder.RegisterType<DeveloperService>().As<IDeveloperService>();
         
-        containerBuilder.RegisterType<RolesRepository>().As<IRolesRepository>();
-        containerBuilder.RegisterType<RolesService>().As<IRolesServices>();
+        containerBuilder.RegisterType<RolesRepository>().As<IRoleRepository>();
+        containerBuilder.RegisterType<RolesService>().As<IRoleServices>();
         
-        containerBuilder.RegisterType<TeamsRepository>().As<ITeamsRepository>();
-        containerBuilder.RegisterType<TeamsService>().As<ITeamsServices>();
+        containerBuilder.RegisterType<TeamsRepository>().As<ITeamRepository>();
+        containerBuilder.RegisterType<TeamsService>().As<ITeamServices>();
+
+        containerBuilder.RegisterType<ProjectTypesRepository>().As<IProjectTypeRepository>();
+        containerBuilder.RegisterType<ProjectTypesService>().As<IProjectTypesServices>();
     });
 
 builder.Services.AddDbContext<DevHouseDbContext>(options =>

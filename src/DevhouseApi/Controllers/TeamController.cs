@@ -12,11 +12,11 @@ namespace DevHouseApi.Controllers;
 
 public class TeamController : ControllerBase
 {
-    private readonly ITeamsServices _teamsServices;
+    private readonly ITeamServices _teamServices;
 
-    public TeamController(ITeamsServices teamsServices)
+    public TeamController(ITeamServices teamServices)
     {
-        _teamsServices = teamsServices;
+        _teamServices = teamServices;
     }
 
 /// <summary>
@@ -30,7 +30,7 @@ public class TeamController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<IEnumerable<TeamDto>>> Get()
     {
-        var teams = await _teamsServices.GetAllTeamsAsync();
+        var teams = await _teamServices.GetAllTeamsAsync();
         return Ok(teams);
     }
 
@@ -46,7 +46,7 @@ public class TeamController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<TeamDto>> GetTeamByIdAsync([FromQuery] Guid id)
     {
-        var team = await _teamsServices.GetTeamByIdAsync(id);
+        var team = await _teamServices.GetTeamByIdAsync(id);
         if (team == null)
         {
             return NotFound(new ApiResponseDto { Message = $"Team with id {id} not found." });
@@ -71,7 +71,7 @@ public class TeamController : ControllerBase
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult> AddTeamAsync([FromBody] AddTeamDto teamDto)
     {
-        var success = await _teamsServices.AddTeamAsync(teamDto);
+        var success = await _teamServices.AddTeamAsync(teamDto);
         if (!success)
         {
             return BadRequest(new ApiResponseDto { Message = "Failed to create team." });
@@ -97,7 +97,7 @@ public class TeamController : ControllerBase
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult> UpdateTeamAsync([FromBody] TeamDto teamDto)
     {
-        var success = await _teamsServices.UpdateTeamAsync(teamDto);
+        var success = await _teamServices.UpdateTeamAsync(teamDto);
         if (!success)
         {
             return BadRequest(new ApiResponseDto { Message = "Failed to update team." });
@@ -122,7 +122,7 @@ public class TeamController : ControllerBase
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult> DeleteTeamAsync([FromQuery] Guid id)
     {
-        var success = await _teamsServices.DeleteTeamAsync(id);
+        var success = await _teamServices.DeleteTeamAsync(id);
         if (!success)
         {
             return BadRequest(new ApiResponseDto { Message = "Failed to delete team." });

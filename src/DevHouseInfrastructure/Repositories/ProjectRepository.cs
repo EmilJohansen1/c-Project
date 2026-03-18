@@ -4,7 +4,7 @@ using DevHouseDomain.Interfaces.InterfaceRepositories;
 
 namespace DevHouseInfrastructure.Repositories;
 
-public class ProjectRepository : IProjectsRepository
+public class ProjectRepository : IProjectRepository
 {
     private readonly DevHouseDbContext _devHouseDbContext;
     

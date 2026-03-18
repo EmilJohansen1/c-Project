@@ -3,7 +3,7 @@ using DevHouseDomain.Dtos;
 
 namespace DevHouseDomain.Interfaces.InterfaceServices;
 
-public interface ITeamsServices
+public interface ITeamServices
 {
     Task<IEnumerable<TeamDto>> GetAllTeamsAsync();
     Task<TeamDto?> GetTeamByIdAsync(Guid id);
