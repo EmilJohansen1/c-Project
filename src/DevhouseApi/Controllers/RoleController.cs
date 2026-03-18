@@ -25,8 +25,11 @@ public class RoleController : ControllerBase
 /// Get all roles
 /// </summary>
 /// <returns>A list of all roles</returns>
+/// <response code="200">Roles retrieved successfully</response>
+/// <response code="404">No roles found</response>
     [HttpGet("GetAllRoles")]
     [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<IEnumerable<RoleDto>>> Get()
     {
         var roles = await _rolesServices.GetAllRolesAsync();
@@ -38,6 +41,8 @@ public class RoleController : ControllerBase
 /// </summary>
 /// <param name="id">The id of the role to retrieve</param>
 /// <returns>The role if found, otherwise not found</returns>
+/// <response code="200">Role retrieved successfully</response>
+/// <response code="404">Role not found</response>
     [HttpGet("GetRoleById")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -61,6 +66,8 @@ public class RoleController : ControllerBase
 /// {
 ///   "name": "Test Role"}
 /// </remarks>
+/// <response code="200">Role created successfully</response>
+/// <response code="400">Failed to create role</response>
     [HttpPost("AddRole")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -85,6 +92,8 @@ public class RoleController : ControllerBase
 ///  "name": "Updated Role"
 /// }
 /// </remarks>
+/// <response code="200">Role updated successfully</response>
+/// <response code="400">Failed to update role</response>
     [HttpPut("UpdateRole")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -97,7 +106,7 @@ public class RoleController : ControllerBase
         }
         return Ok(new ApiResponseDto { Message = $"Role updated successfully : {roleDto.Name}" });
     }
-/// <summary>/ 
+/// <summary>
 /// Delete a role by id
 /// </summary>
 /// <param name="id">The id of the role to delete</param>
@@ -108,6 +117,8 @@ public class RoleController : ControllerBase
 /// "id": "role-id"
 /// }
 /// </remarks>
+/// <response code="200">Role deleted successfully</response>
+/// <response code="400">Failed to delete role</response>
     [HttpDelete("DeleteRole")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]

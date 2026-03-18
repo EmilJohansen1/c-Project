@@ -23,11 +23,19 @@ public class DeveloperController : ControllerBase
 /// Get all developers
 /// </summary>
 /// <returns>A list of all developers</returns>
+/// <response code="200">Developers retrieved successfully</response>
+/// <response code="404">No developers found</response>
     [HttpGet("GetAllDevelopers")]
     [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<IEnumerable<DeveloperDto>>> Get()
     {
         var developers = await _developerService.GetAllDevelopersAsync();
+        if (developers == null || !developers.Any())
+        {
+            return NotFound(new ApiResponseDto { Message = "No developers found." });
+        }
+
         return Ok(developers);
     }
     /// <summary>
@@ -53,6 +61,7 @@ public class DeveloperController : ControllerBase
     /// </summary>
     /// <param name="developerDto">The developer data</param>
     /// <returns>Success if the developer is created, otherwise bad request</returns>
+
     /// <remarks>
     /// Sample request:
     /// {
@@ -62,6 +71,8 @@ public class DeveloperController : ControllerBase
     ///   "teamName": "Team A"
     /// }
     /// </remarks>
+    /// <response code="200">Developer created successfully</response>
+    /// <response code="400">Failed to create developer</response>
     [HttpPost("AddDeveloper")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -89,6 +100,9 @@ public class DeveloperController : ControllerBase
     /// "roleId": "11111111-1111-1111-1111-111111111111",
     /// "teamId": "22222222-2222-2222-2222-222222222222"
     /// }
+    /// </remarks>
+    /// <response code="200">Developer updated successfully</response>
+    /// <response code="400">Failed to update developer</response>
     [HttpPut("UpdateDeveloper")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -107,6 +121,8 @@ public class DeveloperController : ControllerBase
     /// </summary>
     /// <param name="id">The id of the developer to delete</param>
     /// <returns>Success if the developer is deleted, otherwise bad request</returns>
+    /// <status code="200">Developer deleted successfully</status>
+    /// <status code="400">Failed to delete developer</status>
     [HttpDelete("DeleteDeveloper")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]

@@ -27,6 +27,7 @@ builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory())
         containerBuilder.RegisterType<RolesService>().As<IRolesServices>();
         
         containerBuilder.RegisterType<TeamsRepository>().As<ITeamsRepository>();
+        containerBuilder.RegisterType<TeamsService>().As<ITeamsServices>();
     });
 
 builder.Services.AddDbContext<DevHouseDbContext>(options =>
@@ -50,6 +51,7 @@ builder.Services.AddSwaggerGen(options =>
         Version = "v1",
         Description = "Api for DevHouseProject."
     });
+    
     var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
     var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
 
