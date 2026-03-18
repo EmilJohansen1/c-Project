@@ -21,9 +21,9 @@ public class DeveloperRepository : IDevelopersRepository
     {
         return await _devHouseDbContext.Developers.FindAsync(id);
     }
-    public async Task<bool> CreateDeveloperAsync(Developer developerToCreate)
+    public async Task<bool> AddDeveloperAsync(Developer developerToAdd)
     {
-        _devHouseDbContext.Developers.Add(developerToCreate);
+        _devHouseDbContext.Developers.Add(developerToAdd);
 
         return await _devHouseDbContext.SaveChangesAsync() > 0;
     }

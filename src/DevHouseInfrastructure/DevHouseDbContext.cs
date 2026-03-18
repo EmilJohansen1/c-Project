@@ -6,7 +6,7 @@ namespace DevHouseInfrastructure;
 
 public class DevHouseDbContext : DbContext
 {
-    public DevHouseDbContext(DbContextOptions options) : base(options)
+    public DevHouseDbContext(DbContextOptions<DevHouseDbContext> options) : base(options)
     {
     }
     public DbSet<Developer> Developers { get; set; }

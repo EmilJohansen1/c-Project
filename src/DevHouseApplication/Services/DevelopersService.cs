@@ -9,10 +9,14 @@ namespace DevHouseApplication.Services;
 public class DevelopersService : IDeveloperService
 {
     private readonly IDevelopersRepository _developersRepository;
+    private readonly ITeamsRepository _teamsRepository;
+    private readonly IRolesRepository _rolesRepository;
 
-    public DevelopersService(IDevelopersRepository developersRepository)
+    public DevelopersService(IDevelopersRepository developersRepository, ITeamsRepository teamsRepository, IRolesRepository rolesRepository)
     {
         _developersRepository = developersRepository;
+        _teamsRepository = teamsRepository;
+        _rolesRepository = rolesRepository;
     }
 
     public async Task<IEnumerable<DeveloperDto>> GetAllDevelopersAsync()
@@ -30,10 +34,26 @@ public class DevelopersService : IDeveloperService
         return null;
     }
     
-    public async Task<bool> AddDeveloperAsync(DeveloperDto developerDto)
+    public async Task<bool> AddDeveloperAsync(AddDeveloperDto developerDto)
     {
-        var developerToCreate = MapToDeveloperEntity(developerDto);
-        return await _developersRepository.CreateDeveloperAsync(developerToCreate);
+        var role = await _rolesRepository.GetRoleByNameAsync(developerDto.RoleName ?? string.Empty);
+        var team = await _teamsRepository.GetTeamByNameAsync(developerDto.TeamName ?? string.Empty);
+
+        if (role == null || team == null)
+        {
+            return false;
+        }
+
+        var developerToCreate = new Developer
+        {
+            Id = Guid.NewGuid(),
+            FirstName = developerDto.FirstName,
+            LastName = developerDto.LastName,
+            RoleId = role.Id,
+            TeamId = team.Id
+        };
+        return await _developersRepository.AddDeveloperAsync(developerToCreate);
+    
     }
     public async Task<bool> UpdateDeveloperAsync(DeveloperDto developerDto)
     {
@@ -60,7 +80,7 @@ public class DevelopersService : IDeveloperService
     {
         return new Developer
         {
-            Id = dtoDeveloper.Id != Guid.Empty ? dtoDeveloper.Id : Guid.NewGuid(),
+            Id = dtoDeveloper.Id,
             FirstName = dtoDeveloper.FirstName,
             LastName = dtoDeveloper.LastName,
             RoleId = dtoDeveloper.RoleId,
