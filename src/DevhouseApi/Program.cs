@@ -12,6 +12,7 @@ using System.Text;
 using Microsoft.OpenApi;
 using System.Reflection;
 using System.ComponentModel;
+using System.Security.Cryptography.Xml;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -21,6 +22,8 @@ builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory())
     {
         containerBuilder.RegisterType<DeveloperRepository>().As<IDevelopersRepository>();
         containerBuilder.RegisterType<DevelopersService>().As<IDeveloperService>();
+        containerBuilder.RegisterType<TeamsRepository>().As<ITeamsRepository>();
+        containerBuilder.RegisterType<RolesRepository>().As<IRolesRepository>();
     });
 
 builder.Services.AddDbContext<DevHouseDbContext>(options =>
@@ -37,12 +40,20 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen(options =>
 {
+   
     options.SwaggerDoc("v1", new OpenApiInfo
     {
         Title = "DevHouse API",
         Version = "v1",
         Description = "Api for DevHouseProject."
     });
+    var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
+    var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
+
+    if (File.Exists(xmlPath))
+    {
+        options.IncludeXmlComments(xmlPath);
+    }
 });
 
 var app = builder.Build();
