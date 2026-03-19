@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using DevHouseDomain.Interfaces.InterfaceServices;
 using DevHouseDomain.Dtos;
+using Microsoft.AspNetCore.Authorization;
 
 namespace DevHouseApi.Controllers;
 
@@ -73,9 +74,12 @@ public class DeveloperController : ControllerBase
     /// </remarks>
     /// <response code="200">Developer created successfully</response>
     /// <response code="400">Failed to create developer</response>
+    /// <response code="401">Unauthorized</response>
+    [Authorize]
     [HttpPost("AddDeveloper")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult> AddDeveloperAsync([FromBody] AddDeveloperDto developerDto)
     {
         var result = await _developerService.AddDeveloperAsync(developerDto);
@@ -103,9 +107,12 @@ public class DeveloperController : ControllerBase
     /// </remarks>
     /// <response code="200">Developer updated successfully</response>
     /// <response code="400">Failed to update developer</response>
+    /// <response code="401">Unauthorized</response>
+    [Authorize]
     [HttpPut("UpdateDeveloper")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult> UpdateDeveloperAsync([FromBody] DeveloperDto developerDto)
     {
         var result = await _developerService.UpdateDeveloperAsync(developerDto);
@@ -123,9 +130,12 @@ public class DeveloperController : ControllerBase
     /// <returns>Success if the developer is deleted, otherwise bad request</returns>
     /// <status code="200">Developer deleted successfully</status>
     /// <status code="400">Failed to delete developer</status>
+    /// <status code="401">Unauthorized</status>
+    [Authorize]
     [HttpDelete("DeleteDeveloper")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult> DeleteDeveloperAsync([FromQuery] Guid id)
     {
         var result = await _developerService.DeleteDeveloperAsync(id);

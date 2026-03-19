@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using DevHouseDomain.Interfaces.InterfaceServices;
 using DevHouseDomain.Dtos;
+using Microsoft.AspNetCore.Authorization;
 
 namespace DevHouseApi.Controllers;
 
@@ -68,9 +69,13 @@ public class ProjectController : ControllerBase
 /// </remarks>
 /// <response code="200">Project created successfully</response>
 /// <response code="400">Invalid project data</response>
+/// <response code="401">Unauthorized</response>
+    [Authorize]
     [HttpPost("AddProject")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    
      public async Task<IActionResult> AddProject([FromBody] AddProjectDto projectDto)
     {
         var success = await projectService.AddProjectAsync(projectDto);
@@ -97,9 +102,13 @@ public class ProjectController : ControllerBase
 /// </remarks>
 /// <response code="200">Project updated successfully</response>
 /// <response code="400">Invalid project data</response>
+/// <response code="401">Unauthorized</response>
+    [Authorize]
     [HttpPut("UpdateProject")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    
     public async Task<IActionResult> UpdateProject([FromBody] ProjectDto projectDto)
     {
         var success = await projectService.UpdateProjectAsync(projectDto);
@@ -122,9 +131,12 @@ public class ProjectController : ControllerBase
 /// </remarks>
 /// <response code="200">Project deleted successfully</response>
 /// <response code="400">Failed to delete project</response>
+/// <response code="401">Unauthorized</response>
+    [Authorize]
     [HttpDelete("DeleteProject")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<IActionResult> DeleteProject([FromQuery] Guid id)
     {
         var success = await projectService.DeleteProjectAsync(id);

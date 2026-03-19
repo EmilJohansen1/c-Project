@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using DevHouseDomain.Interfaces.InterfaceServices;
 using DevHouseDomain.Dtos;
+using Microsoft.AspNetCore.Authorization;
 
 namespace DevHouseApi.Controllers;
 
@@ -66,9 +67,12 @@ public class ProjectTypeController : ControllerBase
 /// </remarks>
 /// <response code="200">Project type created successfully</response>
 /// <response code="400">Failed to create project type</response>
+/// <response code="401">Unauthorized</response>
+    [Authorize]
     [HttpPost("AddProjectType")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult> AddProjectTypeAsync([FromBody] AddProjectTypeDto projectTypeDto)
     {
         var success = await _projectTypeServices.AddProjectTypeAsync(projectTypeDto);
@@ -92,9 +96,12 @@ public class ProjectTypeController : ControllerBase
 /// </remarks>
 /// <response code="200">Project type updated successfully</response>
 /// <response code="400">Failed to update project type</response>
+/// <response code="401">Unauthorized</response>
+    [Authorize]
     [HttpPut("UpdateProjectType")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult> UpdateProjectTypeAsync([FromBody] ProjectTypeDto projectTypeDto)
     {
         var success = await _projectTypeServices.UpdateProjectTypeAsync(projectTypeDto);
@@ -117,9 +124,12 @@ public class ProjectTypeController : ControllerBase
 /// </remarks>
 /// <response code="200">Project type deleted successfully</response>
 /// <response code="400">Failed to delete project type</response>
+/// <response code="401">Unauthorized</response>
+    [Authorize]
     [HttpDelete("DeleteProjectType")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult> DeleteProjectTypeAsync([FromQuery] Guid id)
     {
         var success = await _projectTypeServices.DeleteProjectTypeAsync(id);

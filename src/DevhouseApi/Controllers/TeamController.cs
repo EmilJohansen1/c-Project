@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using DevHouseDomain.Interfaces.InterfaceServices;
 using DevHouseDomain.Dtos;
+using Microsoft.AspNetCore.Authorization;
 
 namespace DevHouseApi.Controllers;
 
@@ -66,9 +67,12 @@ public class TeamController : ControllerBase
 /// </remarks>
 /// <response code="200">Team created successfully</response>
 /// <response code="400">Failed to create team</response>
+/// <response code="401">Unauthorized</response>
+    [Authorize]
     [HttpPost("AddTeam")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult> AddTeamAsync([FromBody] AddTeamDto teamDto)
     {
         var success = await _teamServices.AddTeamAsync(teamDto);
@@ -92,9 +96,12 @@ public class TeamController : ControllerBase
 /// </remarks>
 /// <response code="200">Team updated successfully</response>
 /// <response code="400">Failed to update team</response>
+/// <response code="401">Unauthorized</response>
+    [Authorize]
     [HttpPut("UpdateTeam")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult> UpdateTeamAsync([FromBody] TeamDto teamDto)
     {
         var success = await _teamServices.UpdateTeamAsync(teamDto);
@@ -117,9 +124,14 @@ public class TeamController : ControllerBase
 /// </remarks>
 /// <response code="200">Team deleted successfully</response>
 /// <response code="400">Failed to delete team</response>
+/// <response code="401">Unauthorized</response>
+/// <response code="500">Internal server error</response>
+    [Authorize]
     [HttpDelete("DeleteTeam")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult> DeleteTeamAsync([FromQuery] Guid id)
     {
         var success = await _teamServices.DeleteTeamAsync(id);

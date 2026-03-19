@@ -11,29 +11,34 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using Microsoft.OpenApi;
 using System.Reflection;
-using System.ComponentModel;
-using System.Security.Cryptography.Xml;
+using DevHouseDomain.JWT;
 
 
 var builder = WebApplication.CreateBuilder(args);
 
+var jwtSettings = new JwtSettings();
+builder.Configuration.GetSection("JwtSettings").Bind(jwtSettings);
+
 builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory())
     .ConfigureContainer<ContainerBuilder>(containerBuilder =>
     {
-        containerBuilder.RegisterType<DeveloperRepository>().As<IDeveloperRepository>();
-        containerBuilder.RegisterType<DeveloperService>().As<IDeveloperService>();
-        
-        containerBuilder.RegisterType<RolesRepository>().As<IRoleRepository>();
-        containerBuilder.RegisterType<RolesService>().As<IRoleServices>();
-        
-        containerBuilder.RegisterType<TeamsRepository>().As<ITeamRepository>();
-        containerBuilder.RegisterType<TeamsService>().As<ITeamServices>();
+        containerBuilder.RegisterInstance(jwtSettings).As<JwtSettings>().SingleInstance();
 
-        containerBuilder.RegisterType<ProjectTypesRepository>().As<IProjectTypeRepository>();
-        containerBuilder.RegisterType<ProjectTypesService>().As<IProjectTypesServices>();
 
-        containerBuilder.RegisterType<ProjectRepository>().As<IProjectRepository>();
-        containerBuilder.RegisterType<ProjectsService>().As<IProjectService>();
+        containerBuilder.RegisterType<DeveloperRepository>().As<IDeveloperRepository>().SingleInstance();
+        containerBuilder.RegisterType<DeveloperService>().As<IDeveloperService>().SingleInstance();
+        
+        containerBuilder.RegisterType<RolesRepository>().As<IRoleRepository>().SingleInstance();
+        containerBuilder.RegisterType<RolesService>().As<IRoleServices>().SingleInstance();
+        
+        containerBuilder.RegisterType<TeamsRepository>().As<ITeamRepository>().SingleInstance();
+        containerBuilder.RegisterType<TeamsService>().As<ITeamServices>().SingleInstance();
+
+        containerBuilder.RegisterType<ProjectTypesRepository>().As<IProjectTypeRepository>().SingleInstance();
+        containerBuilder.RegisterType<ProjectTypesService>().As<IProjectTypesServices>().SingleInstance();
+
+        containerBuilder.RegisterType<ProjectRepository>().As<IProjectRepository>().SingleInstance();
+        containerBuilder.RegisterType<ProjectsService>().As<IProjectService>().SingleInstance();
     });
 
 builder.Services.AddDbContext<DevHouseDbContext>(options =>
@@ -65,6 +70,37 @@ builder.Services.AddSwaggerGen(options =>
     {
         options.IncludeXmlComments(xmlPath);
     }
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme()
+    {
+        In = ParameterLocation.Header,
+        Description = "Please enter a valid token",
+        Name = "Authorization",
+        Type = SecuritySchemeType.Http,
+        BearerFormat = "JWT",
+        Scheme = "Bearer"
+    });
+    options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+    {
+        [new OpenApiSecuritySchemeReference("Bearer", document)] = new List<string>()
+    });
+});
+
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+}).AddJwtBearer(options =>
+{
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidateLifetime = true,
+        ValidateIssuerSigningKey = true,
+        ValidIssuer = jwtSettings.Issuer,
+        ValidAudience = jwtSettings.Audience,
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.SecretKey ?? ""))
+    };
 });
 
 var app = builder.Build();
@@ -80,6 +116,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

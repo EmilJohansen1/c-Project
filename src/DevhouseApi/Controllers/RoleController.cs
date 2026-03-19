@@ -3,6 +3,7 @@ using DevHouseDomain.Interfaces.InterfaceServices;
 using DevHouseDomain.Dtos;
 using Microsoft.EntityFrameworkCore.Query.SqlExpressions;
 using DevHouseDomain.Entities;
+using Microsoft.AspNetCore.Authorization;
 
 namespace DevHouseApi.Controllers;
 
@@ -68,9 +69,12 @@ public class RoleController : ControllerBase
 /// </remarks>
 /// <response code="200">Role created successfully</response>
 /// <response code="400">Failed to create role</response>
+/// <response code="401">Unauthorized</response>
+    [Authorize]
     [HttpPost("AddRole")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult> AddRoleAsync([FromBody] AddRoleDto roleDto)
     {
         var success = await _roleServices.AddRoleAsync(roleDto);
@@ -94,9 +98,12 @@ public class RoleController : ControllerBase
 /// </remarks>
 /// <response code="200">Role updated successfully</response>
 /// <response code="400">Failed to update role</response>
+/// <response code="401">Unauthorized</response>
+    [Authorize]
     [HttpPut("UpdateRole")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult> UpdateRoleAsync([FromBody] RoleDto roleDto)
     {
         var success = await _roleServices.UpdateRoleAsync(roleDto);
@@ -119,9 +126,12 @@ public class RoleController : ControllerBase
 /// </remarks>
 /// <response code="200">Role deleted successfully</response>
 /// <response code="400">Failed to delete role</response>
+/// <response code="401">Unauthorized</response>
+    [Authorize]
     [HttpDelete("DeleteRole")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult> DeleteRoleAsync([FromQuery] Guid id)
     {
         var success = await _roleServices.DeleteRoleAsync(id);
