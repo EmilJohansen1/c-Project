@@ -2,9 +2,6 @@ using DevHouseDomain.Entities;
 using DevHouseDomain.Interfaces.InterfaceRepositories;
 using DevHouseDomain.Interfaces.InterfaceServices;
 using DevHouseDomain.Dtos;
-using System.Xml.Schema;
-using DevHouseInfrastructure.Repositories;
-using System.Security.Policy;
 
 namespace DevHouseApplication.Services;
 
